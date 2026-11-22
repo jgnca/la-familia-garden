@@ -6,4 +6,4 @@ Changes to the site, data format and scripts, newest first. Generated from `chan
 
 - Why: John asked for a backyard garden journal modeled on the La Familia Recipe Book.
 - Files: `garden.json`, `changelog.json`, `index.html`, `README.md`, `GARDEN-LOG.md`, `SYSTEM-CHANGES.md`, `scripts/build_changelog.py`, `scripts/add_photo.py`, `scripts/check.py`, `icons/`, `manifest.webmanifest`, `.gitignore`
-- Commit: _not committed yet_
+- Commit: [`56fd0d8`](https://github.com/jgnca/la-familia-garden/commit/56fd0d8)
