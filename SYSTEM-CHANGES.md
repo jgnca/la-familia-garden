@@ -1,0 +1,9 @@
+# System changes
+
+Changes to the site, data format and scripts, newest first. Generated from `changelog.json` by `scripts/build_changelog.py`; don't edit by hand.
+
+## 2026-11-22: Created the garden journal: garden.json, changelog.json, the site (This month, Plants, Log), scripts, leaf icon and README.
+
+- Why: John asked for a backyard garden journal modeled on the La Familia Recipe Book.
+- Files: `garden.json`, `changelog.json`, `index.html`, `README.md`, `GARDEN-LOG.md`, `SYSTEM-CHANGES.md`, `scripts/build_changelog.py`, `scripts/add_photo.py`, `scripts/check.py`, `icons/`, `manifest.webmanifest`, `.gitignore`
+- Commit: _not committed yet_

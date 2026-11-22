@@ -1,0 +1,392 @@
+{
+  "garden": {
+    "name": "La Familia Garden",
+    "city": "Oakland, CA",
+    "sunsetZone": "17",
+    "usdaZone": "10a",
+    "seasonNotes": {
+      "1": "Coldest, wettest month. Prune dormant deciduous trees (the fig). Leave frost-damaged growth until spring.",
+      "2": "Rains continue. Last good window for dormant pruning and for feeding the fig and avocado before spring growth.",
+      "3": "Rains taper off. Test the irrigation system before the dry season; weeds are at their peak.",
+      "4": "Dry season begins. Turn irrigation back on gradually; fertilize actively growing plants; plant summer bulbs.",
+      "5": "Dry and often foggy. Check irrigation coverage; thin fruit where needed.",
+      "6": "Dry. Water deeply and infrequently; check irrigation; deadhead and keep feeding growing plants.",
+      "7": "Dry, cool and foggy. Keep watering; check for pests and weeds.",
+      "8": "Dry. Last month to fertilize most plants; keep up deep watering.",
+      "9": "Often the hottest weeks of the year. Deep-water ahead of heat spells; reduce the fig's water late in the season.",
+      "10": "Warm, then the first rains. Stop fertilizing as growth slows; clean up debris; good month to plant shrubs and trees.",
+      "11": "Rains start. Turn irrigation down or off after soaking rains; stop fertilizing; weeds sprout after the first storms.",
+      "12": "Rainy and cool. Keep weeds under control; protect tender plants on nights forecast near freezing."
+    }
+  },
+  "areas": [],
+  "yardTasks": [
+    {
+      "type": "water",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "task": "Rainy season: turn irrigation down or off after a soaking rain; water only in dry spells longer than 2 weeks."
+    },
+    {
+      "type": "water",
+      "months": [
+        3
+      ],
+      "task": "Test the irrigation system before the dry season: run each zone, fix leaks and clogged emitters."
+    },
+    {
+      "type": "water",
+      "months": [
+        4
+      ],
+      "task": "Turn irrigation back on gradually as the rains end."
+    },
+    {
+      "type": "water",
+      "months": [
+        5,
+        6
+      ],
+      "task": "Check irrigation coverage and run times."
+    },
+    {
+      "type": "water",
+      "months": [
+        9,
+        10
+      ],
+      "task": "Deep-water before forecast heat spells."
+    },
+    {
+      "type": "feed",
+      "months": [
+        10,
+        11
+      ],
+      "task": "Stop fertilizing as growth slows (except the avocado's fall and winter feeding)."
+    },
+    {
+      "type": "other",
+      "months": [
+        12,
+        1
+      ],
+      "task": "Cover tender plants on nights forecast near freezing. If frost damages a plant, don't prune the damage until spring."
+    },
+    {
+      "type": "other",
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "task": "Pull weeds while the soil is moist, before they set seed."
+    }
+  ],
+  "plants": [
+    {
+      "id": "fig-tree",
+      "kind": "plant",
+      "status": "active",
+      "name": "Fig tree",
+      "botanical": "Ficus carica",
+      "careSummary": {
+        "water": "Deep and infrequent: a long soak every 2 to 3 weeks in the dry season, kept away from the trunk. Cut back in late summer and fall. None in the rainy season.",
+        "feeding": "Little needed. If growth is weak, one light feeding in the dormant season, spread at least 18 in. from the trunk.",
+        "pruning": "In late winter while dormant: remove broken, dead and crossing branches. Figs tolerate light or heavy pruning."
+      },
+      "care": [
+        {
+          "type": "prune",
+          "months": [
+            12,
+            1,
+            2
+          ],
+          "task": "Dormant pruning: remove broken, dead and interfering branches",
+          "detail": "Mature figs fruit on the current season's growth, so pruning for fruit wood isn't needed. Paint large newly exposed limbs with a 50:50 mix of white interior latex paint and water to prevent sunburn."
+        },
+        {
+          "type": "feed",
+          "months": [
+            1,
+            2
+          ],
+          "task": "Optional light feeding while dormant, only if growth was weak last year",
+          "detail": "Spread it at least 18 in. from the trunk. Don't fertilize a fig in its first growing season."
+        },
+        {
+          "type": "water",
+          "months": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "task": "Deep soak every 2 to 3 weeks; keep water off the trunk"
+        },
+        {
+          "type": "water",
+          "months": [
+            9,
+            10
+          ],
+          "task": "Reduce watering in late summer and fall"
+        },
+        {
+          "type": "harvest",
+          "months": [
+            8,
+            9,
+            10
+          ],
+          "task": "Pick figs when soft and drooping on the stem; pick up fallen fruit within a day or two"
+        },
+        {
+          "type": "other",
+          "months": [
+            11,
+            12
+          ],
+          "task": "Rake up fallen leaves, including off the gravel"
+        }
+      ],
+      "addedAt": "2026-11-22T03:00:00Z"
+    },
+    {
+      "id": "avocado-tree",
+      "kind": "plant",
+      "status": "active",
+      "name": "Avocado tree",
+      "botanical": "Persea americana",
+      "careSummary": {
+        "water": "Soak deeply, then let the soil dry somewhat before the next watering. Never soggy (root rot). Keep water off the trunk.",
+        "feeding": "Nitrogen in fall and winter, split into a few feedings. Avoid nitrogen from April to mid-June.",
+        "pruning": "Sparingly, around February before bloom. Paint newly exposed branches against sunburn."
+      },
+      "care": [
+        {
+          "type": "feed",
+          "months": [
+            10,
+            12,
+            2
+          ],
+          "task": "Avocado/citrus fertilizer, about a third of the year's amount",
+          "detail": "A mature tree needs about 1 lb of actual nitrogen a year (about 5 lb of ammonium sulfate), less for young trees. Don't feed nitrogen from April to mid-June, when it can add to fruit drop."
+        },
+        {
+          "type": "water",
+          "months": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "task": "Deep soak, then let the soil dry somewhat",
+          "detail": "Squeeze test: if soil from the root zone still holds the shape of your hand, it has enough water. Coastal trees use far less water than inland ones."
+        },
+        {
+          "type": "prune",
+          "months": [
+            2,
+            3
+          ],
+          "task": "Light pruning only, before bloom; paint newly exposed branches with 50:50 white latex paint and water",
+          "detail": "Avoid late-season pruning; new growth is easily frost-injured."
+        },
+        {
+          "type": "other",
+          "months": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "task": "Keep coarse mulch and the tree's own leaf litter under the canopy, 6 to 8 in. away from the trunk; no gravel or fabric over the roots"
+        }
+      ],
+      "problems": [
+        {
+          "id": "avocado-fruit-drop",
+          "opened": "2026-11-22",
+          "status": "open",
+          "title": "Some fruit turns black and drops before ripening"
+        }
+      ],
+      "notes": "Fruit doesn't ripen on the tree; it softens after picking. Fruit that shrivels or feels rubbery after picking wasn't mature yet.",
+      "addedAt": "2026-11-22T03:00:00Z"
+    },
+    {
+      "id": "abutilon",
+      "kind": "plant",
+      "status": "active",
+      "name": "Abutilon",
+      "botanical": "Abutilon",
+      "careSummary": {
+        "water": "Little to moderate; needs good drainage.",
+        "feeding": "Light balanced feeding during the growing season, if at all.",
+        "pruning": "Selective shaping once a year, cutting just above a node. No heavy pruning; no more than a third at a time."
+      },
+      "care": [
+        {
+          "type": "prune",
+          "months": [
+            3,
+            4
+          ],
+          "task": "Selective shaping after the first flush of bloom: cut just above a node or to a strong shoot near the base",
+          "detail": "Unpruned plants get rangy. Avoid heavy pruning; remove no more than a third of the plant in a year."
+        },
+        {
+          "type": "water",
+          "months": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "task": "Moderate water in the dry season; let it drain well"
+        },
+        {
+          "type": "feed",
+          "months": [
+            4,
+            6,
+            8
+          ],
+          "task": "Optional light balanced fertilizer"
+        },
+        {
+          "type": "pest",
+          "months": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "task": "Check leaf undersides for whiteflies and scale"
+        }
+      ],
+      "problems": [
+        {
+          "id": "abutilon-base-split",
+          "opened": "2026-11-22",
+          "status": "open",
+          "title": "Splitting at the base"
+        }
+      ],
+      "addedAt": "2026-11-22T03:00:00Z"
+    },
+    {
+      "id": "colocasia",
+      "kind": "plant",
+      "status": "planned",
+      "name": "Colocasia (elephant ears)",
+      "botanical": "Colocasia esculenta",
+      "careSummary": {
+        "water": "Keep evenly moist through the warm season; much less in winter.",
+        "feeding": "Heavy feeder: nitrogen-rich fertilizer every few weeks in the warm season.",
+        "pruning": "Remove yellow or damaged leaves; cut back after winter die-back."
+      },
+      "care": [
+        {
+          "type": "plant",
+          "months": [
+            4,
+            5
+          ],
+          "task": "Plant once the soil is warm, in rich, moist soil out of the gravel area"
+        },
+        {
+          "type": "water",
+          "months": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "task": "Keep the soil evenly moist"
+        },
+        {
+          "type": "feed",
+          "months": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "task": "Nitrogen-rich fertilizer every 2 to 4 weeks"
+        },
+        {
+          "type": "prune",
+          "months": [
+            3
+          ],
+          "task": "Cut back leaves damaged over winter"
+        }
+      ],
+      "notes": "All parts are toxic if chewed, so consider pets and children when choosing the spot.",
+      "addedAt": "2026-11-22T03:00:00Z"
+    },
+    {
+      "id": "pea-gravel",
+      "kind": "groundcover",
+      "status": "planned",
+      "name": "Pea gravel ground cover",
+      "plantedNote": "Part of the backyard remodel; date not set yet",
+      "careSummary": {
+        "water": "None.",
+        "feeding": "None.",
+        "pruning": "None. Weed after rains, rake level, top up every year or two."
+      },
+      "care": [
+        {
+          "type": "other",
+          "months": [
+            12,
+            1,
+            2,
+            3,
+            4
+          ],
+          "task": "Pull weeds in the gravel after rains, while they're small"
+        },
+        {
+          "type": "other",
+          "months": [
+            3,
+            6,
+            9,
+            12
+          ],
+          "task": "Rake the gravel level; clear leaves off it"
+        }
+      ],
+      "notes": "Keep gravel off the avocado's root zone; the tree wants mulch and leaf litter there instead.",
+      "addedAt": "2026-11-22T03:00:00Z"
+    }
+  ]
+}

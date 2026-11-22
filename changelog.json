@@ -1,0 +1,81 @@
+[
+  {
+    "date": "2026-11-22",
+    "type": "system",
+    "summary": "Created the garden journal: garden.json, changelog.json, the site (This month, Plants, Log), scripts, leaf icon and README.",
+    "why": "John asked for a backyard garden journal modeled on the La Familia Recipe Book.",
+    "files": [
+      "garden.json",
+      "changelog.json",
+      "index.html",
+      "README.md",
+      "GARDEN-LOG.md",
+      "SYSTEM-CHANGES.md",
+      "scripts/build_changelog.py",
+      "scripts/add_photo.py",
+      "scripts/check.py",
+      "icons/",
+      "manifest.webmanifest",
+      ".gitignore"
+    ]
+  },
+  {
+    "date": "2026-11-22",
+    "plant": "fig-tree",
+    "type": "added",
+    "summary": "Added the fig tree. Variety and planting year not known yet.",
+    "why": "Care timing checked against UC IPM, Cultural tips for growing fig: dormant-season pruning and feeding, deep watering every 2 to 3 weeks, less water in late summer and fall."
+  },
+  {
+    "date": "2026-11-22",
+    "plant": "avocado-tree",
+    "type": "added",
+    "summary": "Added the avocado tree. Variety and planting year not known yet.",
+    "why": "Care timing checked against UC IPM, Cultural tips for growing avocado, and the UC Riverside avocado FAQ: nitrogen in fall and winter, none from April to mid-June; deep watering with the soil drying somewhat between; light pruning around February; coarse mulch kept off the trunk."
+  },
+  {
+    "date": "2026-11-22",
+    "plant": "avocado-tree",
+    "type": "problem",
+    "problem": "avocado-fruit-drop",
+    "summary": "Some fruit turns black and drops before ripening.",
+    "why": "John reported it. Possible causes from UC IPM and the UC Riverside avocado FAQ: natural drop of small fruit (pea to walnut size is typical); water stress; black stem-end crick after a sudden cool-to-hot change; avocado bud mite (fruit with black, mushy bottoms before falling); sunburn or anthracnose (black spots and specks).",
+    "followUp": {
+      "date": "2026-11-29",
+      "task": "Look at a few dropped fruit: size, black mushy bottom vs. black spots vs. shriveled, plus leaf condition and how often it's watered"
+    }
+  },
+  {
+    "date": "2026-11-22",
+    "plant": "abutilon",
+    "type": "added",
+    "summary": "Added the Abutilon. Variety and planting year not known yet.",
+    "why": "Care checked against UC Marin Master Gardeners (Abutilon; Pruning fundamentals) and UC IPM's Abutilon pest list: little to moderate water, good drainage, selective pruning above a node, no heavy pruning."
+  },
+  {
+    "date": "2026-11-22",
+    "plant": "abutilon",
+    "type": "problem",
+    "problem": "abutilon-base-split",
+    "summary": "Splitting at the base.",
+    "why": "John reported it. Usually a heavy top on a narrow fork, wind, or rot in older wood.",
+    "followUp": {
+      "date": "2026-11-29",
+      "task": "Inspect the split: photo, whether the wood is sound or soft and dark, how far it runs. If a stem is mostly torn, cut it cleanly below the split"
+    }
+  },
+  {
+    "date": "2026-11-22",
+    "plant": "colocasia",
+    "type": "added",
+    "summary": "Added Colocasia (elephant ears) as planned. Spot not chosen yet.",
+    "why": "Planting month follows the UC Master Gardeners of Alameda County calendar (summer bulbs in April). Watering and feeding are general guidance; I found no UC page specific to Colocasia."
+  },
+  {
+    "date": "2026-11-22",
+    "plant": "pea-gravel",
+    "type": "added",
+    "summary": "Added the pea gravel ground cover as planned, part of the backyard remodel. Date and areas not set yet.",
+    "why": "Weeding months follow the UC Master Gardeners of Alameda County calendar and the rainy season."
+  }
+]

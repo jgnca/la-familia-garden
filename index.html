@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Familia Garden</title>
+<meta name="description" content="Our backyard garden journal: what's due this month, every plant, and its history.">
+<meta name="theme-color" content="#2f6b3a">
+<link rel="icon" href="icons/leaf.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Garden">
+<style>
+:root {
+  --accent: #2f6b3a; --accent-soft: #e3efdc; --on-accent: #fff;
+  --bg: #f7f6f1; --card: #ffffff; --text: #1c1f1a; --muted: #5b6157; --line: #e2e1d8;
+  --red: #b3261e; --red-soft: #fbe3e1; --amber: #8a5a00; --amber-soft: #fdf0d3;
+  --tab-h: 64px; --radius: 14px;
+  color-scheme: light;
+}
+:root[data-accent="terracotta"] { --accent: #a4502c; --accent-soft: #f6e4da; }
+:root[data-accent="sky"] { --accent: #2d5f8a; --accent-soft: #dfeaf4; }
+:root[data-accent="plum"] { --accent: #6d3f73; --accent-soft: #eee1f0; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode="light"]) {
+    --bg: #121411; --card: #1c1f1b; --text: #eceee8; --muted: #a3a99d; --line: #30342e;
+    --accent: #8fcf8f; --accent-soft: #23331f; --on-accent: #0f1a0d;
+    --red: #ff8a80; --red-soft: #3a1d1b; --amber: #f2c35b; --amber-soft: #352a12;
+    color-scheme: dark;
+  }
+  :root[data-accent="terracotta"]:not([data-mode="light"]) { --accent: #f0a17c; --accent-soft: #3a2419; }
+  :root[data-accent="sky"]:not([data-mode="light"]) { --accent: #8cbfe8; --accent-soft: #1b2a38; }
+  :root[data-accent="plum"]:not([data-mode="light"]) { --accent: #d6a5dc; --accent-soft: #2f2131; }
+}
+:root[data-mode="dark"] {
+  --bg: #121411; --card: #1c1f1b; --text: #eceee8; --muted: #a3a99d; --line: #30342e;
+  --accent: #8fcf8f; --accent-soft: #23331f; --on-accent: #0f1a0d;
+  --red: #ff8a80; --red-soft: #3a1d1b; --amber: #f2c35b; --amber-soft: #352a12;
+  color-scheme: dark;
+}
+:root[data-mode="dark"][data-accent="terracotta"] { --accent: #f0a17c; --accent-soft: #3a2419; }
+:root[data-mode="dark"][data-accent="sky"] { --accent: #8cbfe8; --accent-soft: #1b2a38; }
+:root[data-mode="dark"][data-accent="plum"] { --accent: #d6a5dc; --accent-soft: #2f2131; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 16px);
+}
+a { color: var(--accent); }
+button { font: inherit; color: inherit; }
+.wrap { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+
+header.top { padding: calc(env(safe-area-inset-top) + 14px) 0 6px; }
+.top .wrap { display: flex; align-items: center; gap: 10px; }
+.top h1 { font-size: 18px; min-width: 0; margin: 0; flex: 1; display: flex; align-items: center; gap: 8px; }
+.top h1 img { width: 28px; height: 28px; border-radius: 7px; }
+.top .ttl { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.top .ttl > span:first-child { white-space: nowrap; }
+.top .city { font-size: 13px; color: var(--muted); font-weight: 400; }
+.prefs { display: flex; align-items: center; gap: 4px; flex: none; }
+.dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--line); cursor: pointer; padding: 0; }
+.dot[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--text); }
+.mode { border: 1px solid var(--line); background: var(--card); border-radius: 50%; width: 34px; height: 34px; padding: 0; font-size: 20px; line-height: 1; cursor: pointer; margin-left: 2px; }
+
+h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 26px 0 10px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+
+/* month switcher */
+.monthbar { display: flex; align-items: center; justify-content: space-between; margin: 10px 0 4px; }
+.monthbar button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 24px; cursor: pointer; }
+.monthbar .label { text-align: center; }
+.monthbar .label b { font-size: 22px; display: block; }
+.monthbar .label a { font-size: 14px; }
+.season { padding: 12px 14px; background: var(--accent-soft); border-radius: var(--radius); margin-top: 10px; }
+
+/* task lists */
+.list { list-style: none; margin: 0; padding: 0; }
+.list > li { border-top: 1px solid var(--line); }
+.list > li:first-child { border-top: 0; }
+.row { display: flex; gap: 12px; padding: 12px 14px; text-decoration: none; color: inherit; align-items: flex-start; min-height: 52px; }
+a.row:active { background: var(--accent-soft); }
+.row .who { font-weight: 600; }
+.row .grow { flex: 1; min-width: 0; }
+.row .chev { color: var(--muted); align-self: center; }
+.badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); text-transform: uppercase; letter-spacing: .04em; vertical-align: 2px; }
+.badge.red { background: var(--red-soft); color: var(--red); }
+.badge.amber { background: var(--amber-soft); color: var(--amber); }
+.group-title { font-weight: 700; padding: 12px 14px 0; display: flex; align-items: center; gap: 8px; }
+.icon { width: 22px; text-align: center; flex: none; }
+
+/* plants */
+.search { width: 100%; height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); padding: 0 14px; font-size: 17px; margin-top: 12px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 2px; scrollbar-width: none; }
+.chip { flex: none; height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); cursor: pointer; font-size: 15px; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.pcard { display: flex; gap: 12px; align-items: center; padding: 14px; margin-top: 10px; text-decoration: none; color: inherit; }
+.pcard img { width: 76px; height: 57px; object-fit: cover; border-radius: 10px; flex: none; }
+.pcard .name { font-weight: 650; font-size: 18px; }
+.reddot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--red); margin-left: 6px; vertical-align: 2px; }
+
+/* plant page */
+.back { display: inline-flex; align-items: center; gap: 6px; height: 44px; text-decoration: none; font-weight: 600; }
+.hero { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); display: block; margin-top: 6px; }
+.ptitle { font-size: 26px; margin: 12px 0 2px; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 12px 0 0; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+.summary .row { display: block; }
+.summary .k { font-weight: 700; display: block; }
+.strip { padding: 12px 14px; }
+.strip + .strip { border-top: 1px solid var(--line); }
+.months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin-top: 8px; }
+.months span { height: 22px; border-radius: 4px; background: var(--line); font-size: 11px; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+.months span.on { background: var(--accent); color: var(--on-accent); }
+.months span.now { outline: 2px solid var(--text); outline-offset: 1px; }
+.detail { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.notes p { margin: 0 0 8px; }
+.timeline { display: flex; gap: 8px; overflow-x: auto; }
+.timeline figure { margin: 0; flex: none; width: 150px; }
+.timeline img { width: 150px; height: 112px; object-fit: cover; border-radius: 10px; }
+.timeline figcaption { font-size: 13px; color: var(--muted); }
+
+/* history / log */
+.entry { padding: 12px 14px; }
+.entry + .entry { border-top: 1px solid var(--line); }
+.entry .meta { font-size: 14px; color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.entry .sum { margin-top: 4px; }
+.entry .why { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.entry .fu { font-size: 14px; margin-top: 6px; }
+.entry img { width: 100%; max-width: 320px; border-radius: 10px; margin-top: 8px; display: block; }
+.empty { padding: 14px; color: var(--muted); }
+
+/* bottom tabs */
+nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 5; }
+nav.tabs .wrap { display: flex; padding: 0; }
+nav.tabs a { flex: 1; height: var(--tab-h); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 600; }
+nav.tabs a svg { width: 26px; height: 26px; }
+nav.tabs a[aria-current="page"] { color: var(--accent); }
+.err { padding: 14px; background: var(--red-soft); color: var(--red); border-radius: var(--radius); margin-top: 16px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1><img src="icons/leaf.svg" alt=""><span class="ttl"><span>La Familia Garden</span><span class="city" id="city"></span></span></h1>
+    <div class="prefs" id="prefs"></div>
+  </div>
+</header>
+<main class="wrap" id="app" aria-live="polite"></main>
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap">
+    <a href="#month" data-tab="month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>This month</a>
+    <a href="#plants" data-tab="plants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12C12 7 8 4 4 4c0 5 3 8 8 8z"/><path d="M12 14c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg>Plants</a>
+    <a href="#log" data-tab="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6M9 18h4"/></svg>Log</a>
+  </div>
+</nav>
+<script>
+(function () {
+  "use strict";
+  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const M1 = "JFMAMJJASOND";
+  const CARE = {
+    water: { label: "Water", icon: "💧" }, feed: { label: "Feed", icon: "🌱" }, prune: { label: "Prune", icon: "✂️" },
+    harvest: { label: "Harvest", icon: "🧺" }, plant: { label: "Plant", icon: "🪴" }, pest: { label: "Pests", icon: "🐛" },
+    other: { label: "Other", icon: "🧹" }
+  };
+  const GROUPS = [["water"], ["feed"], ["prune"], ["harvest", "plant", "pest", "other"]];
+  const GROUP_NAMES = ["Water", "Feed", "Prune", "Other"];
+  const LOG_LABELS = { planted: "Planted", pruned: "Pruned", fed: "Fed", watered: "Watered", treated: "Treated",
+    problem: "Problem", observed: "Observed", harvested: "Harvested", removed: "Removed", added: "Added", changed: "Changed" };
+  const ACCENTS = { leaf: "#2f6b3a", terracotta: "#a4502c", sky: "#2d5f8a", plum: "#6d3f73" };
+
+  const store = {
+    get(k) { try { return localStorage.getItem("garden." + k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem("garden." + k, v); } catch (e) {} }
+  };
+  const root = document.documentElement;
+  const app = document.getElementById("app");
+  let G = null, LOG = [], byId = {};
+  const now = new Date();
+  const TODAY = iso(now);
+  let view = { y: now.getFullYear(), m: now.getMonth() + 1 };
+  const plantFilter = { q: "", area: "", status: "" };
+  let logFilter = "";
+
+  function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
+  function fmtDate(s) {
+    const [y, m, d] = s.split("-").map(Number);
+    if (!m) return String(y);
+    if (!d) return MONTHS[m - 1] + " " + y;
+    return MONTHS[m - 1].slice(0, 3) + " " + d + ", " + y;
+  }
+  function paras(s) { return String(s).split(/\n+/).map(p => "<p>" + esc(p) + "</p>").join(""); }
+  function areaName(id) { const a = (G.areas || []).find(a => a.id === id); return a ? a.name : ""; }
+  function plantLink(id) { return "#plant/" + encodeURIComponent(id); }
+  function newestPhoto(p) { const ph = (p.photos || []).slice().sort((a, b) => a.date < b.date ? 1 : -1); return ph[0]; }
+  function entriesFor(id) { return sortLog(LOG.filter(e => e.plant === id)); }
+  function sortLog(list) { return list.map((e, i) => [e, i]).sort((a, b) => a[0].date === b[0].date ? b[1] - a[1] : (a[0].date < b[0].date ? 1 : -1)).map(x => x[0]); }
+  function problemTitle(pid) { for (const p of G.plants) for (const pr of (p.problems || [])) if (pr.id === pid) return pr.title; return pid; }
+
+  /* ---------- preferences ---------- */
+  function applyPrefs() {
+    const accent = store.get("accent") || "leaf";
+    const mode = store.get("mode") || "auto";
+    if (accent === "leaf") root.removeAttribute("data-accent"); else root.setAttribute("data-accent", accent);
+    if (mode === "auto") root.removeAttribute("data-mode"); else root.setAttribute("data-mode", mode);
+    const prefs = document.getElementById("prefs");
+    prefs.innerHTML = Object.entries(ACCENTS).map(([k, c]) =>
+      `<button class="dot" style="background:${c}" data-accent="${k}" aria-label="${k} theme" aria-pressed="${k === accent}"></button>`).join("") +
+      `<button class="mode" id="mode" aria-label="Light or dark: ${mode}" title="Light or dark: ${mode === "auto" ? "follow the phone" : mode}">${mode === "auto" ? "◐" : mode === "light" ? "☀︎" : "☾"}</button>`;
+  }
+  document.getElementById("prefs").addEventListener("click", e => {
+    const dot = e.target.closest("[data-accent]");
+    if (dot) { store.set("accent", dot.dataset.accent); applyPrefs(); return; }
+    if (e.target.closest("#mode")) {
+      const order = ["auto", "light", "dark"];
+      const cur = store.get("mode") || "auto";
+      store.set("mode", order[(order.indexOf(cur) + 1) % 3]); applyPrefs();
+    }
+  });
+
+  /* ---------- This month ---------- */
+  function openFollowUps() {
+    // follow-ups not yet marked done by a later entry for the same plant
+    const out = [];
+    LOG.forEach(e => {
+      if (!e.followUp || e.type === "system") return;
+      const done = LOG.some(x => x.plant === e.plant && x.followUpDone === e.followUp.date);
+      if (!done) out.push(e);
+    });
+    return out;
+  }
+  function tasksForMonth(m) {
+    const items = [];
+    (G.yardTasks || []).forEach(t => { if (t.months.includes(m)) items.push({ t, plant: null }); });
+    G.plants.forEach(p => {
+      if (p.status === "removed") return;
+      (p.care || []).forEach(t => {
+        if (!t.months.includes(m)) return;
+        if (p.status === "planned" && t.type !== "plant") return; // planned: only the planting task
+        items.push({ t, plant: p });
+      });
+    });
+    return items;
+  }
+  function renderMonth() {
+    const { y, m } = view;
+    const isNow = y === now.getFullYear() && m === now.getMonth() + 1;
+    const monthStart = `${y}-${String(m).padStart(2, "0")}-01`;
+    const monthEnd = `${y}-${String(m).padStart(2, "0")}-31`;
+    let h = `<div class="monthbar">
+      <button id="prev" aria-label="Previous month">‹</button>
+      <div class="label"><b>${MONTHS[m - 1]} ${y}</b>${isNow ? '<span class="muted small">This month</span>' : '<a href="#month" id="today">Back to this month</a>'}</div>
+      <button id="next" aria-label="Next month">›</button></div>`;
+    const note = G.garden.seasonNotes && G.garden.seasonNotes[String(m)];
+    if (note) h += `<div class="season">${esc(note)}</div>`;
+
+    // Needs attention
+    const attn = [];
+    if (isNow) {
+      G.plants.forEach(p => (p.problems || []).forEach(pr => {
+        if (pr.status === "resolved") return;
+        const pe = LOG.filter(e => e.problem === pr.id); const last = pe.length > 1 ? pe[pe.length - 1] : null;
+        attn.push({ sort: "0" + pr.opened, html: `<a class="row" href="${plantLink(p.id)}"><span class="icon">⚠️</span><span class="grow"><span class="who">${esc(p.name)}</span> <span class="badge ${pr.status === "open" ? "red" : "amber"}">${esc(pr.status)}</span><br>${esc(pr.title)}${last ? `<div class="detail">Last: ${fmtDate(last.date)}, ${esc(last.summary)}</div>` : ""}</span><span class="chev">›</span></a>` });
+      }));
+    }
+    openFollowUps().forEach(e => {
+      const d = e.followUp.date;
+      const overdue = d < TODAY;
+      const inMonth = d >= monthStart && d <= monthEnd;
+      if (!(inMonth || (isNow && overdue))) return;
+      const p = byId[e.plant];
+      attn.push({ sort: "1" + d, html: `<a class="row" href="${plantLink(e.plant)}"><span class="icon">📋</span><span class="grow"><span class="who">${esc(p ? p.name : e.plant)}</span> <span class="badge ${overdue ? "red" : "amber"}">${overdue ? "overdue" : "follow-up"} ${fmtDate(d)}</span><br>${esc(e.followUp.task)}</span><span class="chev">›</span></a>` });
+    });
+    if (attn.length) {
+      h += `<h2>Needs attention</h2><ul class="list card">${attn.sort((a, b) => a.sort < b.sort ? -1 : 1).map(a => `<li>${a.html}</li>`).join("")}</ul>`;
+    }
+
+    // Due this month
+    const items = tasksForMonth(m);
+    h += `<h2>Due in ${MONTHS[m - 1]}</h2>`;
+    if (!items.length) h += `<div class="card empty">Nothing scheduled.</div>`;
+    GROUPS.forEach((types, gi) => {
+      const its = items.filter(i => types.includes(i.t.type));
+      if (!its.length) return;
+      h += `<div class="card" style="margin-top:10px"><div class="group-title"><span class="icon">${CARE[types[0]].icon}</span>${GROUP_NAMES[gi]}</div><ul class="list">`;
+      its.sort((a, b) => (a.plant ? 1 : 0) - (b.plant ? 1 : 0));
+      its.forEach(({ t, plant }) => {
+        const who = plant ? esc(plant.name) : "Whole yard";
+        const tag = gi === 3 && t.type !== "other" ? ` <span class="badge">${CARE[t.type].label}</span>` : "";
+        const planned = plant && plant.status === "planned" ? ` <span class="badge amber">planned</span>` : "";
+        const inner = `<span class="grow"><span class="who">${who}</span>${planned}${tag}<br>${esc(t.task)}</span>`;
+        h += `<li>${plant ? `<a class="row" href="${plantLink(plant.id)}">${inner}<span class="chev">›</span></a>` : `<div class="row">${inner}</div>`}</li>`;
+      });
+      h += `</ul></div>`;
+    });
+    app.innerHTML = h;
+    document.getElementById("prev").onclick = () => { view.m--; if (view.m < 1) { view.m = 12; view.y--; } renderMonth(); };
+    document.getElementById("next").onclick = () => { view.m++; if (view.m > 12) { view.m = 1; view.y++; } renderMonth(); };
+    const t = document.getElementById("today");
+    if (t) t.onclick = ev => { ev.preventDefault(); view = { y: now.getFullYear(), m: now.getMonth() + 1 }; renderMonth(); };
+  }
+
+  /* ---------- Plants ---------- */
+  function renderPlants() {
+    const areas = (G.areas || []).filter(a => G.plants.some(p => p.area === a.id));
+    const statuses = ["active", "planned", "removed"].filter(s => G.plants.some(p => p.status === s));
+    let h = `<input class="search" id="q" type="search" placeholder="Search plants" value="${esc(plantFilter.q)}" aria-label="Search plants">`;
+    const chip = (kind, val, label) => `<button class="chip" data-${kind}="${esc(val)}" aria-pressed="${plantFilter[kind] === val}">${esc(label)}</button>`;
+    h += `<div class="chips">${chip("status", "", "All")}${statuses.map(s => chip("status", s, s[0].toUpperCase() + s.slice(1))).join("")}${areas.map(a => chip("area", a.id, a.name)).join("")}</div>`;
+    h += `<div id="plist"></div>`;
+    app.innerHTML = h;
+    const draw = () => {
+      const q = plantFilter.q.trim().toLowerCase();
+      const list = G.plants.filter(p =>
+        (!plantFilter.status || p.status === plantFilter.status) &&
+        (!plantFilter.area || p.area === plantFilter.area) &&
+        (!q || [p.name, p.variety, p.botanical, p.location, areaName(p.area), p.notes].join(" ").toLowerCase().includes(q)));
+      const order = { active: 0, planned: 1, removed: 2 };
+      list.sort((a, b) => order[a.status] - order[b.status] || a.name.localeCompare(b.name));
+      document.getElementById("plist").innerHTML = list.length ? list.map(p => {
+        const ph = newestPhoto(p);
+        const open = (p.problems || []).some(pr => pr.status !== "resolved");
+        const sub = [p.variety, p.location || areaName(p.area)].filter(Boolean).join(" · ");
+        const st = p.status !== "active" ? ` <span class="badge ${p.status === "planned" ? "amber" : ""}">${esc(p.status)}</span>` : "";
+        return `<a class="card pcard" href="${plantLink(p.id)}">${ph ? `<img src="${esc(ph.src)}" alt="${esc(ph.alt)}" loading="lazy">` : ""}<span class="grow"><span class="name">${esc(p.name)}</span>${open ? '<span class="reddot" title="Open problem"></span>' : ""}${st}${sub ? `<div class="muted small">${esc(sub)}</div>` : ""}${p.botanical ? `<div class="muted small"><i>${esc(p.botanical)}</i></div>` : ""}</span><span class="chev muted">›</span></a>`;
+      }).join("") : `<div class="card empty" style="margin-top:10px">No plants match.</div>`;
+    };
+    draw();
+    document.getElementById("q").addEventListener("input", e => { plantFilter.q = e.target.value; draw(); });
+    app.querySelector(".chips").addEventListener("click", e => {
+      const b = e.target.closest(".chip"); if (!b) return;
+      if ("status" in b.dataset) { plantFilter.status = b.dataset.status; if (!b.dataset.status) plantFilter.area = ""; }
+      if ("area" in b.dataset) plantFilter.area = plantFilter.area === b.dataset.area ? "" : b.dataset.area;
+      app.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed",
+        "status" in c.dataset ? String(plantFilter.status === c.dataset.status) : String(plantFilter.area === c.dataset.area)));
+      draw();
+    });
+  }
+
+  function entryHtml(e, showPlant) {
+    const p = byId[e.plant];
+    const fuDone = e.followUp && LOG.some(x => x.plant === e.plant && x.followUpDone === e.followUp.date);
+    return `<div class="entry">
+      <div class="meta"><span>${fmtDate(e.date)}</span><span class="badge ${e.type === "problem" ? "red" : ""}">${esc(LOG_LABELS[e.type] || e.type)}</span>${showPlant ? `<a href="${plantLink(e.plant)}">${esc(p ? p.name : e.plant)}</a>` : ""}</div>
+      <div class="sum">${esc(e.summary)}</div>
+      ${e.problem && e.type !== "problem" ? `<div class="why">Problem: ${esc(problemTitle(e.problem))}${e.resolves ? " (resolved)" : ""}</div>` : ""}
+      ${e.why ? `<div class="why">${esc(e.why)}</div>` : ""}
+      ${e.followUp ? `<div class="fu">${fuDone ? "✓" : "📋"} Follow-up ${fmtDate(e.followUp.date)}: ${esc(e.followUp.task)}</div>` : ""}
+      ${(e.photos || []).map(src => `<img src="${esc(src)}" alt="" loading="lazy">`).join("")}
+    </div>`;
+  }
+
+  function renderPlant(id) {
+    const p = byId[id];
+    if (!p) { app.innerHTML = `<a class="back" href="#plants">‹ Plants</a><div class="card empty">No plant called “${esc(id)}”.</div>`; return; }
+    const curM = now.getMonth() + 1;
+    const ph = newestPhoto(p);
+    let h = `<a class="back" href="#plants">‹ Plants</a>`;
+    if (ph) h += `<img class="hero" src="${esc(ph.src)}" alt="${esc(ph.alt)}">`;
+    h += `<h1 class="ptitle">${esc(p.name)}</h1>`;
+    if (p.botanical) h += `<div class="muted"><i>${esc(p.botanical)}</i></div>`;
+    const facts = [];
+    if (p.status !== "active") facts.push(["Status", p.status[0].toUpperCase() + p.status.slice(1)]);
+    if (p.variety) facts.push(["Variety", p.variety]);
+    if (p.location || p.area) facts.push(["Where", p.location || areaName(p.area)]);
+    if (p.planted || p.plantedNote) facts.push(["Planted", [p.planted ? fmtDate(p.planted) : "", p.plantedNote].filter(Boolean).join(". ")]);
+    if (facts.length) h += `<dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
+
+    const open = (p.problems || []).filter(pr => pr.status !== "resolved");
+    if (open.length) {
+      h += `<h2>Open problems</h2><ul class="list card">${open.map(pr => {
+        const pe = LOG.filter(e => e.problem === pr.id); const last = pe.length > 1 ? pe[pe.length - 1] : null;
+        return `<li><div class="row"><span class="icon">⚠️</span><span class="grow"><b>${esc(pr.title)}</b> <span class="badge ${pr.status === "open" ? "red" : "amber"}">${esc(pr.status)}</span><div class="detail">Since ${fmtDate(pr.opened)}${last ? `. Last: ${esc(last.summary)}` : ""}</div></span></div></li>`;
+      }).join("")}</ul>`;
+    }
+
+    const cs = p.careSummary || {};
+    if (cs.water || cs.feeding || cs.pruning) {
+      h += `<h2>Care</h2><div class="card summary"><ul class="list">${[["💧 Water", cs.water], ["🌱 Feeding", cs.feeding], ["✂️ Pruning", cs.pruning]].filter(x => x[1]).map(([k, v]) => `<li><div class="row"><span class="k">${k}</span>${esc(v)}</div></li>`).join("")}</ul></div>`;
+    }
+    if ((p.care || []).length) {
+      h += `<h2>Through the year</h2><div class="card">${p.care.map(t => `<div class="strip"><div><span class="icon">${CARE[t.type].icon}</span> ${esc(t.task)}</div>${t.detail ? `<div class="detail">${esc(t.detail)}</div>` : ""}<div class="months" aria-label="${esc(t.months.map(m => MONTHS[m - 1]).join(", "))}">${M1.split("").map((c, i) => `<span class="${t.months.includes(i + 1) ? "on" : ""}${i + 1 === curM ? " now" : ""}">${c}</span>`).join("")}</div></div>`).join("")}</div>`;
+    }
+    if (p.notes) h += `<h2>Notes</h2><div class="card notes" style="padding:12px 14px">${paras(p.notes)}</div>`;
+    if ((p.photos || []).length > 1) {
+      h += `<h2>Photos</h2><div class="timeline">${p.photos.slice().sort((a, b) => a.date < b.date ? 1 : -1).map(x => `<figure><img src="${esc(x.src)}" alt="${esc(x.alt)}" loading="lazy"><figcaption>${fmtDate(x.date)}</figcaption></figure>`).join("")}</div>`;
+    }
+    const hist = entriesFor(id);
+    h += `<h2>History</h2><div class="card">${hist.length ? hist.map(e => entryHtml(e, false)).join("") : '<div class="empty">Nothing logged yet.</div>'}</div>`;
+    app.innerHTML = h;
+  }
+
+  /* ---------- Log ---------- */
+  function renderLog() {
+    const garden = LOG.filter(e => e.type !== "system");
+    const types = Object.keys(LOG_LABELS).filter(t => garden.some(e => e.type === t));
+    let h = `<h2 style="margin-top:12px">Garden log</h2><div class="chips"><button class="chip" data-type="" aria-pressed="${!logFilter}">All</button>${types.map(t => `<button class="chip" data-type="${t}" aria-pressed="${logFilter === t}">${LOG_LABELS[t]}</button>`).join("")}</div>`;
+    const list = sortLog(garden.filter(e => !logFilter || e.type === logFilter));
+    h += `<div class="card" style="margin-top:10px">${list.length ? list.map(e => entryHtml(e, true)).join("") : '<div class="empty">No entries.</div>'}</div>`;
+    app.innerHTML = h;
+    app.querySelector(".chips").addEventListener("click", e => {
+      const b = e.target.closest(".chip"); if (!b) return;
+      logFilter = b.dataset.type; renderLog();
+    });
+  }
+
+  /* ---------- routing ---------- */
+  function route() {
+    if (!G) return;
+    const hash = decodeURIComponent(location.hash.slice(1)) || "month";
+    const [tab, arg] = hash.split("/");
+    const active = tab === "plant" ? "plants" : tab;
+    document.querySelectorAll("nav.tabs a").forEach(a => a.dataset.tab === active ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    if (tab === "plants") renderPlants();
+    else if (tab === "plant") renderPlant(arg);
+    else if (tab === "log") renderLog();
+    else renderMonth();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+
+  applyPrefs();
+  Promise.all(["garden.json", "changelog.json"].map(f => fetch(f, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(f + ": " + r.status); return r.json(); })))
+    .then(([g, log]) => {
+      G = g; LOG = log; byId = Object.fromEntries(G.plants.map(p => [p.id, p]));
+      document.getElementById("city").textContent = G.garden.city || "";
+      route();
+    })
+    .catch(err => { app.innerHTML = `<div class="err">Couldn't load the garden data (${esc(err.message)}). Check your connection and reload.</div>`; });
+})();
+</script>
+</body>
+</html>
