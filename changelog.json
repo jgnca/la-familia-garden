@@ -92,7 +92,8 @@
     "type": "problem",
     "problem": "fig-larvae",
     "summary": "Larvae inside the fruit this summer: dried fruit beetles, vinegar flies or medfly getting in through the eye or splits.",
-    "why": "From John's earlier gardening chats (June to November 2026). Watching until next season's crop."
+    "why": "From John's earlier gardening chats (June to November 2026). Watching until next season's crop.",
+    "commit": "b41153d"
   },
   {
     "date": "2026-12-19",
@@ -110,7 +111,8 @@
     "followUp": {
       "date": "2027-02-15",
       "task": "Take fig cuttings before bud break (any time Jan–Feb)"
-    }
+    },
+    "commit": "b41153d"
   },
   {
     "date": "2026-12-19",
@@ -121,21 +123,24 @@
     "followUp": {
       "date": "2026-12-31",
       "task": "Prune in a dry spell now that the leaves are down. Optional first: send photos (whole tree from two sides on an overcast day, close-ups of the knuckles, target height) to get cuts marked"
-    }
+    },
+    "commit": "b41153d"
   },
   {
     "date": "2026-12-19",
     "plant": "himalayan-blackberry",
     "type": "added",
     "summary": "Added the Himalayan blackberry on its 2-wire trellis.",
-    "why": "From John's earlier gardening chats (June to November 2026). Cane care checked against UC Master Gardeners (San Luis Obispo, Blackberries) and UC IPM Wild blackberries."
+    "why": "From John's earlier gardening chats (June to November 2026). Cane care checked against UC Master Gardeners (San Luis Obispo, Blackberries) and UC IPM Wild blackberries.",
+    "commit": "b41153d"
   },
   {
     "date": "2026-12-19",
     "plant": "bell-peppers",
     "type": "added",
     "summary": "Added the bell peppers, with row covers, hand-picking and neem (per label) as the pest plan.",
-    "why": "From John's earlier gardening chats (June to November 2026). Timing checked against UC IPM Peppers: cultural tips."
+    "why": "From John's earlier gardening chats (June to November 2026). Timing checked against UC IPM Peppers: cultural tips.",
+    "commit": "b41153d"
   },
   {
     "date": "2026-12-19",
@@ -146,21 +151,24 @@
     "followUp": {
       "date": "2027-01-15",
       "task": "Check Oakland's street-tree rules (Public Works Tree Services, \"prune your own tree\" application) before more work on it"
-    }
+    },
+    "commit": "b41153d"
   },
   {
     "date": "2026-12-19",
     "plant": "japanese-maple",
     "type": "added",
     "summary": "Added the Japanese maple as removed: cut to a 6 in. stump.",
-    "why": "From John's earlier gardening chats (June to November 2026)."
+    "why": "From John's earlier gardening chats (June to November 2026).",
+    "commit": "b41153d"
   },
   {
     "date": "2026-12-19",
     "plant": "espalier-tree",
     "type": "added",
     "summary": "Added the young tree staked and espaliered along the wood fence. Species not recorded.",
-    "why": "From John's earlier gardening chats (June to November 2026)."
+    "why": "From John's earlier gardening chats (June to November 2026).",
+    "commit": "b41153d"
   },
   {
     "date": "2026-12-19",
@@ -171,7 +179,8 @@
     "followUp": {
       "date": "2027-01-31",
       "task": "Find a local yard that sells HPB (clear angular stone screenings) and price the base materials"
-    }
+    },
+    "commit": "b41153d"
   },
   {
     "date": "2026-12-19",
@@ -182,7 +191,8 @@
     "followUp": {
       "date": "2026-12-31",
       "task": "Tell Claude whether the DG path is built, in progress or not started"
-    }
+    },
+    "commit": "b41153d"
   },
   {
     "date": "2026-12-19",
@@ -193,7 +203,8 @@
     "followUp": {
       "date": "2027-01-31",
       "task": "Choose a design: 4-pallet cube or 3-bay cedar/redwood bin (ask Claude for a cut list)"
-    }
+    },
+    "commit": "b41153d"
   },
   {
     "date": "2026-12-19",
@@ -204,7 +215,8 @@
     "followUp": {
       "date": "2027-01-31",
       "task": "Decide on the sand feature (recommended: compacted sand or DG with cobbles and dune plants, one small covered pocket)"
-    }
+    },
+    "commit": "b41153d"
   },
   {
     "date": "2026-12-19",
