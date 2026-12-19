@@ -28,7 +28,7 @@ def err(msg):
     errors.append(msg)
 
 
-KINDS = {"plant", "groundcover"}
+KINDS = {"plant", "groundcover", "hardscape"}
 STATUSES = {"planned", "active", "removed"}
 CARE_TYPES = {"water", "feed", "prune", "harvest", "plant", "pest", "other"}
 PROBLEM_STATUSES = {"open", "watching", "resolved"}

@@ -88,6 +88,14 @@
         4
       ],
       "task": "Pull weeds while the soil is moist, before they set seed."
+    },
+    {
+      "type": "other",
+      "months": [
+        2,
+        3
+      ],
+      "task": "Corn gluten meal on the patio, DG path and gravel before weeds sprout; water in with ¼ to ½ in. Keep it off the pepper bed"
     }
   ],
   "plants": [
@@ -147,7 +155,19 @@
             9,
             10
           ],
-          "task": "Pick figs when soft and drooping on the stem; pick up fallen fruit within a day or two"
+          "task": "Harvest ripe figs daily (soft and drooping on the stem) and clear fallen fruit daily",
+          "detail": "Overripe and fallen figs draw dried fruit beetles and vinegar flies, whose larvae end up inside the fruit."
+        },
+        {
+          "type": "pest",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "task": "Bag developing figs (mesh or organza bags) to keep insects out of the eye; vinegar traps as a supplement",
+          "detail": "Physical exclusion instead of sprays. Bag figs once they're about full size but still firm."
         },
         {
           "type": "other",
@@ -158,7 +178,16 @@
           "task": "Rake up fallen leaves, including off the gravel"
         }
       ],
-      "addedAt": "2026-11-22T03:00:00Z"
+      "addedAt": "2026-11-22T03:00:00Z",
+      "problems": [
+        {
+          "id": "fig-larvae",
+          "opened": "2026-07-21",
+          "status": "watching",
+          "title": "Larvae inside the fruit"
+        }
+      ],
+      "notes": "Propagate by cuttings, not grafting: 8 to 12 in. pieces of one-year-old wood with 3 to 5 nodes, taken while dormant in late winter before bud break. Let them callus 24 to 48 hours, then set them half-deep in potting mix with perlite. Roots form in 4 to 8 weeks."
     },
     {
       "id": "avocado-tree",
@@ -387,6 +416,336 @@
       ],
       "notes": "Keep gravel off the avocado's root zone; the tree wants mulch and leaf litter there instead.",
       "addedAt": "2026-11-22T03:00:00Z"
+    },
+    {
+      "kind": "plant",
+      "status": "active",
+      "id": "apple-tree",
+      "name": "Apple tree",
+      "variety": "Unknown; green, sweet-tart, picked in November. Likely Newtown Pippin (or Mutsu/Crispin), not Granny Smith",
+      "botanical": "Malus domestica",
+      "plantedNote": "Established tree; has cropped heavily every year since at least 2024",
+      "careSummary": {
+        "water": "Deep soak every 2 to 3 weeks in the dry season; none in the rainy season.",
+        "feeding": "Little needed while it crops well; compost under the canopy in late winter.",
+        "pruning": "Once a year after leaf drop, in a dry spell: thinning cuts only, no more than 20 to 25% of the canopy. Keep it low and off the fence line."
+      },
+      "care": [
+        {
+          "type": "prune",
+          "months": [
+            12,
+            1
+          ],
+          "task": "Dormant pruning in a dry spell after the leaves drop: thinning cuts, at most 20 to 25% of the canopy",
+          "detail": "Take tall limbs back to an outward or downward side branch at least a third of the limb's diameter, below the target height. Remove water sprouts just outside each shoot's collar, leaving the knuckle (or thin below the knuckle if that limb is still too tall). Thin limbs heading over the fence back to branches pointing into the yard, and open the center. Likely a spur-bearer, so keep the short fruiting spurs."
+        },
+        {
+          "type": "prune",
+          "months": [
+            5,
+            6
+          ],
+          "task": "Rub or snap off new water sprouts while they're soft and green"
+        },
+        {
+          "type": "other",
+          "months": [
+            5,
+            6
+          ],
+          "task": "Thin young apples to one per cluster, about 6 in. apart"
+        },
+        {
+          "type": "water",
+          "months": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "task": "Deep soak every 2 to 3 weeks"
+        },
+        {
+          "type": "harvest",
+          "months": [
+            11
+          ],
+          "task": "Harvest when the fruit lifts and twists off the spur easily"
+        }
+      ],
+      "notes": "Switched from heading cuts to thinning cuts in 2026: heading cuts were what kept producing the water sprouts.\nIt's pruned every year to keep it low and from growing over the fence.",
+      "addedAt": "2026-12-19T17:00:00Z"
+    },
+    {
+      "kind": "plant",
+      "status": "active",
+      "id": "himalayan-blackberry",
+      "name": "Himalayan blackberry",
+      "botanical": "Rubus armeniacus",
+      "location": "On a 2-wire trellis (wires at about 3 ft and 5 to 6 ft)",
+      "careSummary": {
+        "water": "Moderate in the dry season while fruiting; none in the rainy season.",
+        "feeding": "Compost in early spring.",
+        "pruning": "Fruits on second-year canes (floricanes). Cut spent floricanes to the ground after fruiting; tip new canes at 4 to 5 ft; keep 4 to 6 strong new canes."
+      },
+      "care": [
+        {
+          "type": "feed",
+          "months": [
+            2,
+            3
+          ],
+          "task": "Spread compost along the row"
+        },
+        {
+          "type": "prune",
+          "months": [
+            6,
+            7
+          ],
+          "task": "Tip new canes (primocanes) at 4 to 5 ft to make them branch"
+        },
+        {
+          "type": "harvest",
+          "months": [
+            7,
+            8,
+            9
+          ],
+          "task": "Pick ripe berries every few days"
+        },
+        {
+          "type": "prune",
+          "months": [
+            9,
+            10
+          ],
+          "task": "After fruiting, cut spent floricanes to the ground; keep the 4 to 6 strongest new canes and tie them to the wires"
+        },
+        {
+          "type": "other",
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "task": "Contain it: cut canes that wander off the trellis and pull rooted tips and suckers"
+        }
+      ],
+      "notes": "Invasive in much of California, spreading by rooting cane tips and root suckers, so keep it contained to the trellis.",
+      "addedAt": "2026-12-19T17:00:00Z"
+    },
+    {
+      "kind": "plant",
+      "status": "active",
+      "id": "bell-peppers",
+      "name": "Bell peppers",
+      "botanical": "Capsicum annuum",
+      "location": "In-ground bed, full sun",
+      "careSummary": {
+        "water": "Even moisture; deep watering a couple of times a week in warm weather, more in heat.",
+        "feeding": "Compost at planting; light feeding once fruit sets.",
+        "pruning": "None. Stake heavy plants."
+      },
+      "care": [
+        {
+          "type": "plant",
+          "months": [
+            4,
+            5
+          ],
+          "task": "Transplant once the soil is warm; soil pH 6.0 to 6.8. Row covers on young plants"
+        },
+        {
+          "type": "pest",
+          "months": [
+            5,
+            6
+          ],
+          "task": "Take row covers off when the plants flower"
+        },
+        {
+          "type": "pest",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "task": "Hand-pick hornworms; water spray, or neem labeled for vegetables, for aphids and mites",
+          "detail": "Use neem only if the label lists food crops; spray in the evening."
+        },
+        {
+          "type": "water",
+          "months": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "task": "Keep the soil evenly moist"
+        },
+        {
+          "type": "harvest",
+          "months": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "task": "Pick green, or leave to color up for sweeter peppers"
+        }
+      ],
+      "notes": "Grown as a summer annual. Keep corn gluten meal (it is also a nitrogen fertilizer and stops seeds sprouting) away from this bed.",
+      "addedAt": "2026-12-19T17:00:00Z"
+    },
+    {
+      "kind": "plant",
+      "status": "active",
+      "id": "street-tree",
+      "name": "City street tree",
+      "location": "Sidewalk strip in front",
+      "careSummary": {
+        "water": "Deep and infrequent in the dry season.",
+        "feeding": "Thin compost top-dressing (½ to 1 in.) in open soil; no volcano mulching.",
+        "pruning": "Not without checking Oakland's rules first; the city may own the tree."
+      },
+      "care": [
+        {
+          "type": "water",
+          "months": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "task": "Deep, infrequent soak in dry spells"
+        },
+        {
+          "type": "other",
+          "months": [
+            3,
+            9
+          ],
+          "task": "Keep the root flare visible: pull mulch, soil and the succulents back from the trunk"
+        }
+      ],
+      "notes": "Healthy; light organic care only. Succulents grow around the base; keep them back from the trunk and don't mound soil over the roots.\nOakland Public Works Tree Services handles street trees; it has a \"prune your own tree\" application, and planting or removing a street tree needs a permit.",
+      "addedAt": "2026-12-19T17:00:00Z"
+    },
+    {
+      "kind": "plant",
+      "status": "removed",
+      "id": "japanese-maple",
+      "name": "Japanese maple",
+      "botanical": "Acer palmatum",
+      "notes": "Cut down to a 6 in. stump. Dig out the root crown to prevent suckering, especially before replanting in that spot.",
+      "addedAt": "2026-12-19T17:00:00Z"
+    },
+    {
+      "kind": "plant",
+      "status": "active",
+      "id": "espalier-tree",
+      "name": "Young espaliered tree",
+      "location": "Staked, trained along the wood fence",
+      "careSummary": {
+        "water": "Regular deep watering while it establishes.",
+        "pruning": "Train side branches along the fence; check ties every season."
+      },
+      "care": [
+        {
+          "type": "other",
+          "months": [
+            3,
+            6,
+            9,
+            12
+          ],
+          "task": "Check espalier and stake ties; loosen any that are getting tight as branches thicken",
+          "detail": "Soft cloth ties in a figure-8. Wires on stainless or galvanized screw eyes or vine eyes in the rails or posts (not the pickets), angled slightly up, every 12 to 18 in. Any T-post anchor needs soft, loose straps so metal never touches bark."
+        }
+      ],
+      "notes": "Species not recorded yet. Drive stakes with a post driver from the ground, not a ladder and sledge.",
+      "addedAt": "2026-12-19T17:00:00Z"
+    },
+    {
+      "kind": "hardscape",
+      "status": "planned",
+      "id": "flagstone-patio",
+      "name": "Flagstone patio with pea gravel joints",
+      "careSummary": {
+        "water": "None.",
+        "feeding": "None.",
+        "pruning": "None. Weed the joints after rains; top up gravel as needed."
+      },
+      "care": [
+        {
+          "type": "plant",
+          "months": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "task": "Build in the dry season: dig out, compact the base, set the stones, fill the joints"
+        }
+      ],
+      "notes": "Layers, decided: dig out 6 to 8 in. (more over clay) → compacted subgrade → 4 in. road base, compacted in 2 in. lifts → HPB (or 1 in. bedding sand) under the stones only → flagstone → pea gravel joints 1.5 to 2 in. deep, straight down to the compacted base.\nNo landscape fabric, no mortar bed (it traps water under open joints), no resin gravel binder near food crops. Steel or paver edging keeps the gravel in place.\nHPB is washed ¼ in. angular crushed stone, no additives, not tamped. Ask local yards for \"HPB\" or \"clear stone screenings\" and confirm it's angular.",
+      "addedAt": "2026-12-19T17:00:00Z"
+    },
+    {
+      "kind": "hardscape",
+      "status": "planned",
+      "id": "dg-path",
+      "name": "Decomposed granite path",
+      "plantedNote": "Status not confirmed: may already be built",
+      "careSummary": {
+        "water": "None.",
+        "feeding": "None.",
+        "pruning": "None. Weed early, rake and re-compact soft spots."
+      },
+      "care": [
+        {
+          "type": "plant",
+          "months": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "task": "If not built yet: build in the dry season"
+        }
+      ],
+      "notes": "Build: dig 4 to 6 in., 3 to 4 in. Class II road base compacted in lifts, metal edging, 2 in. DG wetted and compacted, sloped 1 to 2% away from structures.",
+      "addedAt": "2026-12-19T17:00:00Z"
+    },
+    {
+      "kind": "hardscape",
+      "status": "planned",
+      "id": "compost-bin",
+      "name": "Compost bin",
+      "notes": "Two designs considered: a 4-pallet cube, or a 3-bay slatted bin of untreated cedar or redwood.",
+      "addedAt": "2026-12-19T17:00:00Z"
+    },
+    {
+      "kind": "hardscape",
+      "status": "planned",
+      "id": "sand-feature",
+      "name": "Sand feature",
+      "notes": "Recommended: compacted coarse sand or DG with cobbles, shells and dune plants, plus at most one small covered sand pocket, kept away from food beds. Loose sand would become a litter box for cats.",
+      "addedAt": "2026-12-19T17:00:00Z"
     }
   ]
 }

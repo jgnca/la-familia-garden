@@ -73,7 +73,7 @@ Rules:
 - `seasonNotes`: one short Oakland note per month (keys "1" to "12"), shown at the top of This month.
 - `areas` may stay empty until yard areas are named; `area` and `location` are optional.
 - `id`: lowercase-hyphenated, never changes once created (history points to it).
-- `kind`: `plant` or `groundcover` (for example the pea gravel).
+- `kind`: `plant`, `groundcover` (for example the pea gravel) or `hardscape` (patio, paths, bins, built features).
 - `status`: `planned`, `active` or `removed`. Never delete an entry; set `removed` so its history survives.
 - `planted`: `YYYY`, `YYYY-MM` or `YYYY-MM-DD`, as precise as known; context in `plantedNote`. Unknown fields are left out, not filled with guesses.
 - `care[].type`: `water`, `feed`, `prune`, `harvest`, `plant`, `pest`, `other`. `months` are 1–12. These drive the This month view, so every recurring task needs months. For a `planned` entry, This month shows only its `plant` tasks.
